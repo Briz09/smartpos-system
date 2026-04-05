@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Recipe extends Model
+{
+    protected $fillable = [
+        'product_id',
+        'ingredient_id',
+        'qty_needed',
+    ];
+
+    protected $casts = [
+        'qty_needed' => 'decimal:3',
+    ];
+
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
+    }
+
+    public function ingredient()
+    {
+        return $this->belongsTo(Ingredient::class);
+    }
+}
